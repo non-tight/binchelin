@@ -1,0 +1,13 @@
+---
+layout: default
+title: 새 소식
+---
+<section class="wrap">
+  <h1 class="page-title">새 소식</h1>
+  <p class="lead">새로 스티커를 드린 식당, 빈슐랭의 이런저런 이야기.</p>
+  <ul class="news-list">
+    {% for post in site.posts %}
+    <li><a href="{{ post.url | relative_url }}"><span class="date">{{ post.date | date: "%Y.%m.%d" }}</span>{{ post.title }}</a></li>
+    {% endfor %}
+  </ul>
+</section>

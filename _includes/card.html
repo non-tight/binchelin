@@ -1,0 +1,17 @@
+{% assign r = include.r %}
+<a class="card{% if r.closed %} is-closed{% endif %}" href="{{ r.url | relative_url }}">
+  <div class="card-photo">
+    {% if r.photos and r.photos.size > 0 %}
+      <img src="{{ r.photos[0] | relative_url }}" alt="{{ r.title }}" loading="lazy">
+    {% else %}
+      <img class="placeholder" src="{{ '/assets/img/character.svg' | relative_url }}" alt="" loading="lazy">
+    {% endif %}
+    {% if r.example %}<span class="tag tag-example">예시</span>{% endif %}
+    {% if r.closed %}<span class="tag tag-closed">문 닫음</span>{% endif %}
+  </div>
+  <div class="card-body">
+    <p class="card-meta">No.{{ r.slug }} · {{ r.area }} · {{ r.food }}</p>
+    <h3>{{ r.title }}</h3>
+    <p class="card-quote">“{{ r.kid_says }}”</p>
+  </div>
+</a>

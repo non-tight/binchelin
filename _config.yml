@@ -1,0 +1,48 @@
+# ─────────────────────────────────────────────
+# 빈슐랭 사이트 기본 설정
+# 이 파일을 고친 뒤에는 저장(커밋)하면 몇 분 안에 사이트에 반영됩니다.
+# ─────────────────────────────────────────────
+
+title: 빈슐랭
+tagline: 한 어린이가 고른 진짜 맛집
+description: 초등학생 어린이 한 명이 직접 먹어 보고 "또 오고 싶다"고 메모한 식당들을 소개합니다.
+
+# 어린이 별명 (아직 미정이라 임시로 넣어 둔 이름입니다. 바꾸면 사이트 전체에 반영돼요)
+kid_name: "빈이"
+# 기획자(아빠) 호칭
+dad_name: "빈이 아빠"
+
+# GitHub Pages 주소: https://non-tight.github.io/binchelin/
+# 나중에 binchelin.kr 같은 개인 도메인을 연결하면 baseurl을 ""로 바꾸세요.
+url: "https://non-tight.github.io"
+baseurl: "/binchelin"
+
+lang: ko
+timezone: Asia/Seoul
+
+collections:
+  restaurants:
+    output: true
+    # 스티커 QR이 가리키는 고정 주소: /r/0001/ 처럼 파일 이름(번호)을 그대로 씁니다.
+    permalink: /r/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: restaurants
+    values:
+      layout: restaurant
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /news/:year/:month/:day/:title/
+
+exclude:
+  - README.md
+  - 맛집-추가하는-법.md
+  - 맛집-양식.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

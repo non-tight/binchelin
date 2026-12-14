@@ -1,0 +1,16 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if page.title and page.url != "/" %}{% assign full_title = page.title | append: " · " | append: site.title %}{% else %}{% assign full_title = site.title | append: " · " | append: site.tagline %}{% endif %}
+<title>{{ full_title }}</title>
+<meta name="description" content="{{ page.summary | default: page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 140 }}">
+<meta property="og:title" content="{{ full_title }}">
+<meta property="og:description" content="{{ page.summary | default: site.description | strip_html | strip_newlines | truncate: 140 }}">
+<meta property="og:image" content="{% if page.photos and page.photos.size > 0 %}{{ page.photos[0] | absolute_url }}{% else %}{{ '/assets/img/og.png' | absolute_url }}{% endif %}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:type" content="website">
+{% if page.example %}<meta name="robots" content="noindex">{% endif %}
+<link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
