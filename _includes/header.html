@@ -1,0 +1,13 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <img src="{{ '/assets/img/character.svg' | relative_url }}" alt="" width="44" height="41">
+      <span>빈슐랭</span>
+    </a>
+    <nav class="nav">
+      <a href="{{ '/restaurants/' | relative_url }}"{% if page.url contains '/restaurants/' or page.collection == 'restaurants' %} class="on"{% endif %}>빈슐랭 맛집</a>
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} class="on"{% endif %}>빈슐랭 이야기</a>
+      <a href="{{ '/news/' | relative_url }}"{% if page.url contains '/news/' %} class="on"{% endif %}>새 소식</a>
+    </nav>
+  </div>
+</header>

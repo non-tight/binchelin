@@ -1,0 +1,52 @@
+---
+layout: default
+title: 빈슐랭
+---
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">{{ site.tagline }}</p>
+      <h1>맛있으면,<br>{{ site.kid_name }}가 기억해요.</h1>
+      <p>빈슐랭은 초등학생 어린이 한 명이 직접 먹어 보고 휴대폰에 몰래 적어 둔 식당들을 소개합니다. 별점도 등급도 없어요. “또 오고 싶다”는 한마디가 전부입니다.</p>
+      <p class="hero-actions">
+        <a class="btn btn-primary" href="{{ '/restaurants/' | relative_url }}">맛집 보러 가기</a>
+        <a class="btn" href="{{ '/about/' | relative_url }}">빈슐랭 이야기</a>
+      </p>
+    </div>
+    <img class="hero-char" src="{{ '/assets/img/character.svg' | relative_url }}" alt="빈슐랭 캐릭터" width="300" height="280">
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="section-head">
+    <h2>최근에 고른 맛집</h2>
+    <a href="{{ '/restaurants/' | relative_url }}">전체 보기 →</a>
+  </div>
+  {% assign list = site.restaurants | sort: "slug" | reverse %}
+  <div class="grid">
+    {% for r in list limit: 6 %}{% include card.html r=r %}{% endfor %}
+  </div>
+</section>
+
+<section class="wrap how">
+  <h2>스티커를 보셨나요?</h2>
+  <div class="how-grid">
+    <div><span class="num">1</span><p>{{ site.kid_name }}가 맛있게 먹은 식당을 메모해요.</p></div>
+    <div><span class="num">2</span><p>또 가도 맛있으면 빈슐랭 스티커를 드려요.</p></div>
+    <div><span class="num">3</span><p>스티커의 QR을 찍으면 이 식당의 빈슐랭 페이지가 열려요.</p></div>
+  </div>
+</section>
+
+{% if site.posts.size > 0 %}
+<section class="wrap">
+  <div class="section-head">
+    <h2>새 소식</h2>
+    <a href="{{ '/news/' | relative_url }}">전체 보기 →</a>
+  </div>
+  <ul class="news-list">
+    {% for post in site.posts limit: 3 %}
+    <li><a href="{{ post.url | relative_url }}"><span class="date">{{ post.date | date: "%Y.%m.%d" }}</span>{{ post.title }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

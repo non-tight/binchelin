@@ -1,0 +1,60 @@
+---
+layout: default
+---
+{% assign r = page %}
+<article class="wrap restaurant">
+  {% if r.example %}
+  <div class="notice notice-example">이 페이지는 <strong>예시</strong>입니다. 실제 식당이 아니에요. 진짜 맛집이 올라오면 지워집니다.</div>
+  {% endif %}
+  {% if r.closed %}
+  <div class="notice notice-closed">이 식당은 지금은 문을 닫았어요. 빈슐랭의 기록으로 페이지를 남겨 둡니다.</div>
+  {% endif %}
+
+  <div class="cert">
+    <img src="{{ '/assets/img/character.svg' | relative_url }}" alt="" width="64" height="60">
+    <div>
+      <p class="cert-label">빈슐랭 인증 No.{{ r.slug }}</p>
+      <p class="cert-year">{{ r.year }}년 {{ site.kid_name }}의 선택</p>
+    </div>
+  </div>
+
+  <h1>{{ r.title }}</h1>
+  <p class="meta">{{ r.area }} · {{ r.food }}{% if r.visited %} · 처음 간 날 {{ r.visited }}{% endif %}</p>
+
+  {% if r.photos and r.photos.size > 0 %}
+  <div class="gallery">
+    {% for p in r.photos %}<img src="{{ p | relative_url }}" alt="{{ r.title }} 사진 {{ forloop.index }}">{% endfor %}
+  </div>
+  {% else %}
+  <div class="gallery gallery-empty"><p>사진 준비 중</p></div>
+  {% endif %}
+
+  <section class="kid-says">
+    <h2>{{ site.kid_name }}의 한마디</h2>
+    <blockquote>“{{ r.kid_says }}”</blockquote>
+    {% if r.kid_favorite %}<p class="fav">제일 좋아하는 메뉴: <strong>{{ r.kid_favorite }}</strong></p>{% endif %}
+  </section>
+
+  <section class="dad-says">
+    <h2>{{ site.dad_name }}의 덧붙임</h2>
+    {{ content }}
+  </section>
+
+  <section class="info">
+    <h2>찾아가기</h2>
+    <dl>
+      {% if r.address %}<dt>주소</dt><dd>{{ r.address }}</dd>{% endif %}
+      {% if r.hours %}<dt>영업시간</dt><dd>{{ r.hours }}</dd>{% endif %}
+      {% if r.phone %}<dt>전화</dt><dd><a href="tel:{{ r.phone | remove: '-' }}">{{ r.phone }}</a></dd>{% endif %}
+    </dl>
+    {% assign q = r.map_query | default: r.title %}
+    {% unless r.example %}
+    <p class="map-links">
+      <a class="btn" href="https://map.naver.com/p/search/{{ q | uri_escape }}" target="_blank" rel="noopener">네이버 지도</a>
+      <a class="btn" href="https://map.kakao.com/?q={{ q | url_encode }}" target="_blank" rel="noopener">카카오맵</a>
+    </p>
+    {% endunless %}
+  </section>
+
+  <p class="back"><a href="{{ '/restaurants/' | relative_url }}">← 빈슐랭 맛집 전체 보기</a></p>
+</article>
